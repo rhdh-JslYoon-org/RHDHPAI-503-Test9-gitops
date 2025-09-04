@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: RHDHPAI-503-test9-app-tekton
+  namespace: ai-rhdh-2
+  finalizers: ["resources-finalizer.argocd.argoproj.io"]
+spec:
+  project: default
+  source:
+    path: ./components/RHDHPAI-503-test9/overlays/tekton
+    repoURL: https://github.com/rhdh-JslYoon-org/RHDHPAI-503-Test9-gitops.git
+    targetRevision: main
+  destination:
+    namespace: ai-rhdh-2
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    managedNamespaceMetadata:
+      labels:
+        argocd.argoproj.io/managed-by: ai-rhdh-2
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - PruneLast=true
